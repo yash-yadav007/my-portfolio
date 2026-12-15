@@ -1,52 +1,330 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saleforce</title>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"
-/>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Yadav | Developer Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0c1424;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #b6c2d2;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.tag {
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    margin-top: 25px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+.hero-card {
+    background: #111c30;
+    border: 1px solid #263750;
+    padding: 35px;
+    border-radius: 18px;
+    font-family: monospace;
+    color: #93c5fd;
+    line-height: 2;
+    box-shadow: 0 0 35px #2563eb22;
+}
+
+.heading {
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: #60a5fa;
+}
+
+.about {
+    background: #0c1424;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #b6c2d2;
+    line-height: 1.9;
+}
+
+.skills-container, .projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.skill, .project {
+    background: #111c30;
+    padding: 25px;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.skill:hover, .project:hover {
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+}
+
+.skill {
+    text-align: center;
+    font-size: 18px;
+}
+
+.project p {
+    color: #b6c2d2;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.contact {
+    background: #0c1424;
+    text-align: center;
+}
+
+.contact p {
+    color: #b6c2d2;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-card {
+        width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+</style>
 </head>
+
 <body>
-        <div id="header">
-            <div id="logo">
-                <img src="https://a.sfdcstatic.com/shared/images/c360-nav/salesforce-with-type-logo.svg" alt=""></div>
-              <div class="text"><h4>Products</h4></div>
-              <div class="text"><h4>Industries</h4></div>
-              <div class="text"><h4>Costumers</h4></div>
-              <div class="text"><h4>Learning</h4></div>
-              <div class="text"><h4>Support</h4></div>
-              <div class="text" style="display: flex;"><h4>More</h4>
-            <p><i class="ri-arrow-down-s-line"></i></p></div>
-              <div id="contact">
-                <p style="text-align: center;"><u>Contact Us</u></p>
-                <p>000-000-0000</p>
-              </div>
-              <div class="icon"><i class="ri-search-line"></i></div>
-              <div class="icon"><i class="ri-global-line"></i></div>
-              <div id="login"><i class="ri-user-fill"></i>
-            <h4>Login</h4></div>
-              <div id="try"><h4>Try Fot Free</h4></div>
+
+<header>
+    <div class="logo">Yash.dev</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div>
+        <p class="tag">HELLO, WORLD! 👋</p>
+
+        <h1>I'm <span>Yash Yadav</span></h1>
+
+        <h2>Computer Science Student</h2>
+
+        <p>
+            I'm a passionate Computer Science Engineering student
+            interested in programming, web development and
+            Artificial Intelligence.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Work →</a>
+    </div>
+
+    <div class="hero-card">
+        <p>class Developer {</p>
+        <p>&nbsp;&nbsp;name = "Yash";</p>
+        <p>&nbsp;&nbsp;skills = ["Java", "Python"];</p>
+        <p>&nbsp;&nbsp;passion = "Technology";</p>
+        <p>&nbsp;&nbsp;goal = "Software Engineer";</p>
+        <p>}</p>
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <p>
+        Hello! I'm Yash Yadav, a B.Tech Computer Science Engineering
+        student. I enjoy learning programming and building websites.
+        Currently, I'm improving my skills in Java, Python,
+        HTML, CSS and Data Structures & Algorithms.
+        My goal is to become a Software Development Engineer.
+    </p>
+</section>
+
+<section id="skills">
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="skills-container">
+        <div class="skill">☕ Java</div>
+        <div class="skill">🐍 Python</div>
+        <div class="skill">🌐 HTML</div>
+        <div class="skill">🎨 CSS</div>
+        <div class="skill">💻 JavaScript</div>
+        <div class="skill">🧠 DSA</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <h3>Portfolio Website</h3>
+            <p>
+                A personal portfolio website built using HTML and CSS.
+            </p>
         </div>
-        <div id="fakeheading"></div>
-        <div id="page1">
-            <div id="strip"><p>JUST ANNOUNCED: See why Gartner recognise Salesforce as a Leader in Customer Data Platforms.</p>
-            <u><b>Read the report</b></u></div>
-             <div id="content">
-                <div id="box1">
-                    <h1>Try Salesforce Starter Suite for Free</h1>
-                    <p>hiuhquihhodhio</p>
-                    <div id="btns">
-                        <div id="btns1">start free trial</div>
-                        <div id="btns2">Watch demo</div>
-                    </div>
-                </div>
-                <div id="box2"></div>
-             </div>
-            <div id="heading"><h1>Learn what Salesforce Products can do for you.</h1></div>
+
+        <div class="project">
+            <h3>Java Projects</h3>
+            <p>
+                Beginner-friendly Java programs using loops,
+                conditions and OOP concepts.
+            </p>
         </div>
-        <div id="page2"></div>
+
+        <div class="project">
+            <h3>Python Projects</h3>
+            <p>
+                Python programs using functions, recursion
+                and data structures.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <p>Interested in connecting or collaborating?</p>
+
+    <p>Email: your-email@example.com</p>
+
+    <a href="https://github.com/yash-yadav007"
+       target="_blank" class="btn">
+       Visit My GitHub →
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 Yash Yadav | Built with HTML, CSS & JavaScript</p>
+</footer>
 
 </body>
 </html>
